@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h4 class="mb-4">Welcome, Admin!</h4>
+<div class="row g-4">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            You are logged in as Admin.
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-primary ms-3">Go to Admin Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

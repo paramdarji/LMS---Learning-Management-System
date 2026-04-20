@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<h4 class="mb-4">Student Dashboard</h4>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-primary">
+            <div class="card-body text-center">
+                <h5 class="card-title">Enrolled Courses</h5>
+                <p class="display-6 fw-bold text-primary">{{ total_enrolled }}</p>
+                <a href="{% url 'course_list' %}" class="btn btn-outline-primary btn-sm">Browse Courses</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-success">
+            <div class="card-body text-center">
+                <h5 class="card-title">Completed</h5>
+                <p class="display-6 fw-bold text-success">{{ completed }}</p>
+                <!-- <a href="{% url 'course_list' %}" class="btn btn-outline-success btn-sm">View Progress</a> -->
+                 <a href="{% url 'my_courses' %}" class="btn btn-outline-primary btn-sm">My Courses</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-warning">
+            <div class="card-body text-center">
+                <h5 class="card-title">Certificates</h5>
+                <p class="display-6 fw-bold text-warning">{{ total_certificates }}</p>
+                <a href="{% url 'my_certificates' %}" class="btn btn-outline-warning btn-sm">View Certificates</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

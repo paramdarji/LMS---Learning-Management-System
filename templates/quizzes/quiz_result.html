@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Quiz Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body text-center p-4">
+                <h4 class="mb-3">{{ attempt.quiz.title }} — Result</h4>
+
+                <div class="display-4 fw-bold {% if attempt.passed %}text-success{% else %}text-danger{% endif %}">
+                    {{ attempt.score }}%
+                </div>
+
+                <p class="mt-2 fs-5">
+                    {% if attempt.passed %}
+                        You Passed! 🎉
+                    {% else %}
+                        You Failed. Try again!
+                    {% endif %}
+                </p>
+
+                <p class="text-muted small">
+                    Correct answers: {{ correct_count }} out of {{ attempt.total_questions }}
+                    &nbsp;|&nbsp; Pass mark: {{ attempt.quiz.pass_percentage }}%
+                </p>
+
+                <div class="d-flex justify-content-center gap-3 mt-3">
+                    <a href="{% url 'course_quizzes' attempt.quiz.course.pk %}" class="btn btn-outline-primary">← Back to Quizzes</a>
+                    <a href="{% url 'attempt_quiz' attempt.quiz.pk %}" class="btn btn-outline-warning">Retry Quiz</a>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="mb-3">Answer Review</h5>
+        {% for answer in answers %}
+        <div class="card mb-2 border-{% if answer.is_correct %}success{% else %}danger{% endif %}">
+            <div class="card-body py-2">
+                <p class="fw-500 mb-1">Q{{ forloop.counter }}. {{ answer.question.question_text }}</p>
+                <p class="small mb-0">
+                    Your answer: <strong>{{ answer.selected_option }}</strong> —
+                    {% if answer.is_correct %}
+                        <span class="text-success">Correct</span>
+                    {% else %}
+                        <span class="text-danger">Wrong</span>
+                        (Correct: <strong>{{ answer.question.correct_option }}</strong>)
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

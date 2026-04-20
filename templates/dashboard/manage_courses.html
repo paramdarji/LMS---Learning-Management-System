@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Manage Courses{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary btn-sm">← Back to Dashboard</a>
+</div>
+
+<h4 class="mb-4">Manage Courses</h4>
+<div class="table-responsive">
+    <table class="table table-bordered table-hover bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Instructor</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.title }}</td>
+                <td>{{ course.instructor.username }}</td>
+                <td>{{ course.category }}</td>
+                <td>{% if course.is_free %}Free{% else %}₹{{ course.price }}{% endif %}</td>
+                <td>
+                    <span class="badge {% if course.status == 'published' %}bg-success{% else %}bg-secondary{% endif %}">
+                        {{ course.status }}
+                    </span>
+                </td>
+                <td>{{ course.created_at|date:"d M Y" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

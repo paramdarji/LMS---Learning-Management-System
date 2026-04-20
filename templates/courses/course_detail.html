@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'course_list' %}" class="btn btn-outline-secondary btn-sm">← Back to Courses</a>
+</div>
+<div class="row">
+    <div class="col-md-8">
+        <h3>{{ course.title }}</h3>
+        <p class="text-muted">By {{ course.instructor.username }} &nbsp;|&nbsp; {{ course.category }}</p>
+        <p>{{ course.description }}</p>
+
+        <h5 class="mt-4 mb-3">Course Content</h5>
+        {% for section in sections %}
+        <div class="card mb-3">
+            <div class="card-header fw-500">
+                {{ section.title }}
+            </div>
+            <ul class="list-group list-group-flush">
+                {% for lesson in section.lessons.all %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ lesson.title }}</span>
+                    <span class="text-muted small">{{ lesson.duration_mins }} min</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted small">No lessons yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% empty %}
+        <p class="text-muted">No content added yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            {% if course.thumbnail %}
+                <img src="{{ course.thumbnail.url }}" class="card-img-top">
+            {% endif %}
+            <div class="card-body text-center">
+                <h4 class="text-primary">
+                    {% if course.is_free %}Free{% else %}₹{{ course.price }}{% endif %}
+                </h4>
+                {% if user.is_authenticated %}
+                    {% if user.role == 'student' %}
+                        <a href="{% url 'enroll_course' course.pk %}" class="btn btn-primary w-100">Enroll Now</a>
+                        <a href="{% url 'my_courses' %}" class="btn btn-outline-secondary w-100 mt-2">My Courses</a>
+                    {% else %}
+                        <p class="text-muted small">Only students can enroll.</p>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary w-100">Login to Enroll</a>
+                {% endif %}
+                <!-- For the instructor -->
+                {% if request.user == course.instructor %}
+                    {% if course.quiz %}
+                        <a href="{% url 'quizzes:manage_quiz' course.quiz.pk %}" class="btn btn-outline-primary btn-sm">
+                        Manage Quiz
+                        </a>
+                    {% else %}
+                        <a href="{% url 'quizzes:create_quiz' course.pk %}" class="btn btn-outline-primary btn-sm">
+                        Add Quiz
+                        </a>
+                    {% endif %}
+                {% endif %}
+
+<!-- For enrolled students -->
+                {% if is_enrolled and course.quiz %}
+                    <a href="{% url 'quizzes:quiz_detail' course.quiz.pk %}" class="btn btn-success btn-sm">
+                    Take Quiz
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

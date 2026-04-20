@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}{{ title|default:"Add Lesson" }}{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'course_manage' course.pk %}" class="btn btn-outline-secondary btn-sm">← Back to Course</a>
+</div>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="mb-1">{{ title|default:"Add Lesson" }}</h4>
+                <p class="text-muted small mb-4">
+                    Course: {{ course.title }} › Section: {{ section.title }}
+                </p>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small">{{ field.errors.0 }}</div>
+                        {% endif %}
+                        {% if lesson and field.name == 'video' and lesson.video %}
+                            <div class="small text-muted mt-1">Current: {{ lesson.video.name }}</div>
+                        {% endif %}
+                        {% if lesson and field.name == 'pdf_notes' and lesson.pdf_notes %}
+                            <div class="small text-muted mt-1">Current: {{ lesson.pdf_notes.name }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Save Lesson</button>
+                        <a href="{% url 'course_manage' course.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

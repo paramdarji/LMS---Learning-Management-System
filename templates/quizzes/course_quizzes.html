@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load quiz_extras %}
+{% block title %}Quizzes — {{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'learn_course' course.pk %}" class="btn btn-outline-secondary btn-sm">← Back to Course</a>
+</div>
+
+<h4 class="mb-4">Quizzes — {{ course.title }}</h4>
+
+{% if quizzes %}
+<div class="row g-4">
+    {% for quiz in quizzes %}
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ quiz.title }}</h5>
+                <p class="text-muted small">{{ quiz.description }}</p>
+                <p class="small">
+                    Total Questions: <strong>{{ quiz.total_questions }}</strong> &nbsp;|&nbsp;
+                    Pass Mark: <strong>{{ quiz.pass_percentage }}%</strong>
+                </p>
+
+                {% with attempt=attempt_map|get_item:quiz.pk %}
+                {% if attempt %}
+                    <div class="alert py-2 {% if attempt.passed %}alert-success{% else %}alert-danger{% endif %}">
+                        Your score: <strong>{{ attempt.score }}%</strong> —
+                        {% if attempt.passed %}Passed{% else %}Failed{% endif %}
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'quiz_result' attempt.pk %}" class="btn btn-outline-primary btn-sm">View Result</a>
+                        <a href="{% url 'attempt_quiz' quiz.pk %}" class="btn btn-outline-warning btn-sm">Retry</a>
+                    </div>
+                {% else %}
+                    <a href="{% url 'attempt_quiz' quiz.pk %}" class="btn btn-primary btn-sm">Start Quiz</a>
+                {% endif %}
+                {% endwith %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No quizzes available for this course yet.</p>
+{% endif %}
+{% endblock %}

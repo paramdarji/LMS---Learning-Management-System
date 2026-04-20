@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}My Certificates{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>My Certificates</h4>
+    <a href="{% url 'my_courses' %}" class="btn btn-outline-secondary btn-sm">← Back to My Courses</a>
+</div>
+
+{% if certificates %}
+<div class="row g-4">
+    {% for cert in certificates %}
+    <div class="col-md-6">
+        <div class="card shadow-sm border-warning h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div style="width:50px; height:50px; background:#c8a951;
+                                border-radius:50%; display:flex; align-items:center;
+                                justify-content:center; margin-right:14px;">
+                        <span style="font-size:22px;">🏆</span>
+                    </div>
+                    <div>
+                        <h5 class="mb-0">{{ cert.course.title }}</h5>
+                        <p class="text-muted small mb-0">Issued on {{ cert.issued_at|date:"d M Y" }}</p>
+                    </div>
+                </div>
+
+                <p class="small text-muted mb-1">
+                    <strong>Instructor:</strong> {{ cert.course.instructor.username }}
+                </p>
+                <p class="small text-muted mb-3">
+                    <strong>Verify Code:</strong>
+                    <code>{{ cert.verify_code }}</code>
+                </p>
+
+                <div class="d-flex gap-2">
+                    {% if cert.pdf_file %}
+                        <a href="{{ cert.pdf_file.url }}" target="_blank" class="btn btn-warning btn-sm">
+                            Download PDF
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'verify_certificate' cert.verify_code %}"
+                       target="_blank" class="btn btn-outline-secondary btn-sm">
+                        Verify
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+    <p class="text-muted">You have no certificates yet.</p>
+    <p class="text-muted small">Complete a course to earn your certificate!</p>
+    <a href="{% url 'my_courses' %}" class="btn btn-primary">Go to My Courses</a>
+</div>
+{% endif %}
+{% endblock %}

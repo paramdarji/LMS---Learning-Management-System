@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Manage Quiz — {{ quiz.title }}{% endblock %}
+
+{% block content %}
+<div class="mb-3 d-flex gap-2">
+    <a href="{% url 'instructor_quiz_list' course.pk %}" class="btn btn-outline-secondary btn-sm">← Back to Quiz List</a>
+    <a href="{% url 'edit_quiz' quiz.pk %}" class="btn btn-outline-warning btn-sm">Edit Quiz Info</a>
+</div>
+
+<div class="row">
+    <div class="col-md-7">
+        <h4>{{ quiz.title }}</h4>
+        <p class="text-muted small">Pass percentage: {{ quiz.pass_percentage }}% &nbsp;|&nbsp; Total questions: {{ quiz.total_questions }}</p>
+
+        {% if questions %}
+            {% for question in questions %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <p class="fw-500 mb-2">Q{{ forloop.counter }}. {{ question.question_text }}</p>
+                        <a href="{% url 'delete_question' question.pk %}"
+                           class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Delete this question?')">Delete</a>
+                    </div>
+                    <ul class="list-unstyled mb-0">
+                        <li class="{% if question.correct_option == 'A' %}text-success fw-500{% endif %}">A. {{ question.option_a }}</li>
+                        <li class="{% if question.correct_option == 'B' %}text-success fw-500{% endif %}">B. {{ question.option_b }}</li>
+                        <li class="{% if question.correct_option == 'C' %}text-success fw-500{% endif %}">C. {{ question.option_c }}</li>
+                        <li class="{% if question.correct_option == 'D' %}text-success fw-500{% endif %}">D. {{ question.option_d }}</li>
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">No questions yet. Add your first question.</p>
+        {% endif %}
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="mb-3">Add New Question</h6>
+                <form method="POST" action="{% url 'add_question' quiz.pk %}">
+                    {% csrf_token %}
+                    {% for field in question_form %}
+                    <div class="mb-2">
+                        <label class="form-label small">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small">{{ field.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary w-100 mt-2">Add Question</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

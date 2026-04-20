@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}All Courses{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-sm">← Back</a>
+</div>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>All Courses</h4>
+</div>
+
+{% if courses %}
+<div class="row g-4">
+    {% for course in courses %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            {% if course.thumbnail %}
+                <img src="{{ course.thumbnail.url }}" class="card-img-top" style="height:180px; object-fit:cover;">
+            {% else %}
+                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height:180px;">
+                    No Image
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ course.title }}</h5>
+                <p class="text-muted small">By {{ course.instructor.username }}</p>
+                <p class="card-text small">{{ course.description|truncatewords:15 }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold text-primary">
+                        {% if course.is_free %}Free{% else %}₹{{ course.price }}{% endif %}
+                    </span>
+                    <a href="{% url 'course_detail' course.pk %}" class="btn btn-sm btn-outline-primary">View Course</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+    <p class="text-muted">No courses available yet.</p>
+</div>
+{% endif %}
+{% endblock %}

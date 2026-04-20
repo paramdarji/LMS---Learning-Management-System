@@ -1,0 +1,24 @@
+# virtual environment
+env/
+
+# database
+db.sqlite3
+
+# media files (uploaded by users)
+media/
+
+# python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# environment variables
+.env
+
+# VS Code
+.vscode/
+
+# system files
+.DS_Store
+Thumbs.db

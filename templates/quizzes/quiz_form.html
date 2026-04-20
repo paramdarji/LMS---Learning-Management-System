@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    {% if quiz %}
+        <a href="{% url 'instructor_quiz_list' course.pk %}" class="btn btn-outline-secondary btn-sm">← Back to Quiz List</a>
+    {% else %}
+        <a href="{% url 'course_manage' course.pk %}" class="btn btn-outline-secondary btn-sm">← Back to Course</a>
+    {% endif %}
+</div>
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="mb-1">{{ title }}</h4>
+                <p class="text-muted small mb-4">Course: {{ course.title }}</p>
+                <form method="POST">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small">{{ field.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Save Quiz</button>
+                        {% if quiz %}
+                            <a href="{% url 'instructor_quiz_list' course.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                        {% else %}
+                            <a href="{% url 'course_manage' course.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
